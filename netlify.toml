@@ -1,0 +1,14 @@
+# Netlify runs Next.js through @netlify/plugin-nextjs, which it installs
+# automatically when it detects Next in package.json. SSR routes become
+# Netlify Functions; static routes are served from the CDN.
+
+[build]
+  command = "yarn build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
